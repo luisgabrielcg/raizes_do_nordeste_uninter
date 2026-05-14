@@ -1,0 +1,254 @@
+/* Cores usadas */
+:root {
+    --laranja: #D35400;
+    --laranjaclaro: #F39C12;
+    --verde: #27AE60;
+    --vermelho: #E74C3C;
+    --branco: #FFF;
+}
+
+/* Remove as margem e o padding do navegador */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Fundo com gradiente e fonte da página */
+body {
+    font-family: 'Lexend', sans-serif;
+    background: linear-gradient(45deg, #5D1A1A, #A0522D, #CD853F, #E9C46A);
+    background-attachment: fixed;
+    min-height: 100vh;
+}
+
+/* Cada tela fica no centro e com a largura máxima pra celular */
+.container {
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* Área da logo */
+.logo-area {
+    text-align: center;
+    margin-bottom: 8px;
+}
+.logo {
+    width: 400px;
+    max-width: 85%;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+}
+
+/* Caixa/Cartão branco sombreado, onde fica todas as informações */
+.cartao {
+    background: var(--branco);
+    padding: 25px;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+    border: 1px solid #eee;
+}
+
+/* Campos de texto/menu */
+input, select {
+    width: 100%;
+    padding: 14px;
+    margin: 10px 0;
+    border: 1.5px solid #eee;
+    border-radius: 12px;
+    font-size: 15px;
+    font-family: inherit;
+}
+input:focus, select:focus {
+    border-color: var(--laranjaclaro);
+    outline: none;
+}
+
+/* Checkbox da LGPD */
+.lgpd {
+    display: flex;
+    gap: 12px;
+    margin: 15px 0;
+    font-size: 13px;
+    color: #555;
+    text-align: left;
+}
+.lgpd input {
+    width: auto;
+    margin: 0;
+}
+
+/* Botões */
+button {
+    cursor: pointer; 
+    font-weight: 600;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+}
+
+.botao-principal {
+    background: var(--laranja);
+    color: white;
+    padding: 16px;
+    width: 100%;
+}
+.botao-principal:active { transform: scale(0.98); } /* Efeito do botão diminuir quando clica */
+
+.botao-secundario {
+    background: var(--verde);
+    color: white;
+    padding: 16px;
+    width: 100%;
+}
+
+.botao-voltar {
+    background: none;
+    color: #888;
+    text-decoration: underline;
+    width: 100%;
+    margin-top: 15px;
+}
+
+/* Cabeçalho do cardápio */
+.cabecalho {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+.cabecalho h2 {
+    background: rgba(255,255,255,0.7);
+    padding: 8px 15px;
+    border: 2px solid var(--laranja);
+    border-radius: 12px;
+    font-size: 18px;
+    color: var(--laranja);
+    text-transform: uppercase;
+}
+
+/* Banner da promoção do dia */
+.promocao {
+    background: #fff3e0;
+    border-left: 5px solid var(--laranja);
+    padding: 12px;
+    border-radius: 8px;
+    margin-bottom: 25px;
+    font-size: 14px;
+}
+
+/* Listagem dos produtos, fica na vertical no mobile */
+.grade-cardapio {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+.item-cardapio {
+    background: white;
+    padding: 18px;
+    border-radius: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border: 1px solid #f0f0f0;
+}
+.info-produto strong { display: block; font-size: 16px; }
+.info-produto span { color: var(--laranja); font-weight: 600; }
+.botao-adicionar {
+    background: var(--laranjaclaro);
+    color: white;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+/* Carrinho de compras */
+.carrinho {
+    background: white;
+    padding: 20px;
+    border-radius: 20px;
+    margin-top: 30px;
+    border: 2px solid #f0f0f0;
+}
+.itens-carrinho { margin: 15px 0; }
+.linha-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid #f9f9f9;
+    font-size: 14px;
+}
+.botao-remover {
+    color: var(--vermelho);
+    background: none;
+    border: none;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+.linha-total {
+    display: flex;
+    justify-content: space-between;
+    margin: 15px 0;
+    font-size: 18px;
+    border-top: 2px solid #eee;
+    padding-top: 15px;
+}
+
+/* Tela de pagamento - resumo e as formas */
+.resumo {
+    margin-bottom: 20px;
+    padding: 15px;
+    background: #f9f9f9;
+    border-radius: 12px;
+}
+.total-final {
+    font-size: 20px;
+    color: var(--laranja);
+    border-top: 1px dashed #ddd;
+    padding-top: 12px;
+    margin-top: 10px;
+    display: flex;
+    justify-content: space-between;
+}
+.escolha-metodo { margin-bottom: 15px; }
+.linha-flex { display: flex; gap: 10px; }
+.qr-simulado { /* Caixa que simula a área que fica o QR code */
+    background: black;
+    color: white;
+    padding: 40px;
+    margin: 15px 0;
+    text-align: center;
+    border-radius: 12px;
+    font-weight: bold;
+}
+
+/* Status do pedido - Barra de progresso */
+
+.barra-container {
+    background: #eee;
+    height: 12px;
+    border-radius: 10px;
+    margin: 25px 0;
+    overflow: hidden;
+}
+#barra-progresso { /* Barra vai aumentando devagar */
+    background: var(--verde);
+    width: 0%;
+    height: 100%;
+    transition: width 1.5s;
+}
+
+/* Ao utilizar em dispositivos maiores, a tela do cardápio fica em 2 colunas */
+@media (min-width: 768px) {
+    .container { max-width: 700px; }
+    .grade-cardapio {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+    }
+}
